@@ -19,36 +19,64 @@ public class TablaHashEncadenada {
         return Math.abs(suma) % capacidad;
     }
 
-    public void insertar(String clave, String valor) {
-        // TODO 1: Calcular indice = calcularIndice(clave).
-        // Recorrer la lista en tabla[indice]: si clave ya existe, actualizar su valor y retornar.
-        // Si no existe, crear new NodoHash(clave, valor), enlazar nuevo.siguiente = tabla[indice],
-        // actualizar tabla[indice] = nuevo e incrementar cantidadElementos.
-        // Referencia: Diapositiva 15 (Metodo insertar con Encadenamiento Separado).
+   public void insertar(String clave, String valor) {
+    int indice = calcularIndice(clave);
+    NodoHash actual = tabla[indice];
+    
+    // Recorrer la lista para verificar si la clave ya existe
+    while (actual != null) {
+        if (actual.clave.equals(clave)) {
+            actual.valor = valor; // Actualiza el valor si ya existía
+            return;
+        }
+        actual = actual.siguiente;
+    }
+    
+    // Si no existe, crea el nodo y lo inserta al inicio de la cubeta
+    NodoHash nuevo = new NodoHash(clave, valor);
+    nuevo.siguiente = tabla[indice];
+    tabla[indice] = nuevo;
+    cantidadElementos++;
     }
 
-    public String buscar(String clave) {
-        // TODO 2: Calcular indice = calcularIndice(clave).
-        // Recorrer NodoHash actual = tabla[indice] con while (actual != null).
-        // Si actual.clave.equals(clave), retornar actual.valor. Si termina el ciclo, retornar null.
-        // Referencia: Diapositiva 16 (Metodo buscar en la cadena).
-        return null;
+   public String buscar(String clave) {
+    int indice = calcularIndice(clave);
+    NodoHash actual = tabla[indice];
+    
+    // Recorrer la cadena buscando la clave
+    while (actual != null) {
+        if (actual.clave.equals(clave)) {
+            return actual.valor; // Retorna el valor si lo encuentra
+        }
+        actual = actual.siguiente;
     }
+    return null; // Retorna null si no existe
+}
 
-    public boolean eliminar(String clave) {
-        // TODO 3: Calcular indice = calcularIndice(clave).
-        // Recorrer con actual = tabla[indice] y anterior = null.
-        // Al hallar actual.clave.equals(clave): si anterior == null -> tabla[indice] = actual.siguiente,
-        // si no -> anterior.siguiente = actual.siguiente. Decrementar cantidadElementos y retornar true.
-        // Referencia: Diapositiva 17 (Metodo eliminar reconectando nodos).
-        return false;
+public boolean eliminar(String clave) {
+    int indice = calcularIndice(clave);
+    NodoHash actual = tabla[indice];
+    NodoHash anterior = null;
+    
+    while (actual != null) {
+        if (actual.clave.equals(clave)) {
+            if (anterior == null) {
+                tabla[indice] = actual.siguiente; // Era el primer nodo de la cubeta
+            } else {
+                anterior.siguiente = actual.siguiente; // Nodo intermedio o final
+            }
+            cantidadElementos--;
+            return true;
+        }
+        anterior = actual;
+        actual = actual.siguiente;
     }
+    return false;
+}
 
     public double calcularFactorCarga() {
-        // TODO 4: Retornar (double) cantidadElementos / capacidad.
-        // Referencia: Diapositiva 18 (Factor de carga lambda).
-        return 0.0;
-    }
+    return (double) cantidadElementos / capacidad;
+}
 
     public void mostrarTabla() {
         for (int i = 0; i < capacidad; i++) {
