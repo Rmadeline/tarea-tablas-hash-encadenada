@@ -36,7 +36,7 @@ public class TablaHashEncadenada {
     NodoHash nuevo = new NodoHash(clave, valor);
     nuevo.siguiente = tabla[indice];
     tabla[indice] = nuevo;
-    cantidadElementos++;
+    cantidadElementos++;  // Actualizacion evidencia
     }
 
    public String buscar(String clave) {
